@@ -1,0 +1,20 @@
+{
+  "name": "moonshot-template",
+  "version": "1.0.0",
+  "description": "Reusable Moonshot-style equity research PPT template built with PptxGenJS",
+  "main": "src/build-sample.js",
+  "scripts": {
+    "build": "node src/build-sample.js",
+    "export:source": "powershell -ExecutionPolicy Bypass -File scripts/export-png.ps1 -InputPath ..\\月之暗面.pptx -OutputDir render\\source",
+    "export:sample": "powershell -ExecutionPolicy Bypass -File scripts/export-png.ps1 -InputPath output\\moonshot-template-sample.pptx -OutputDir render\\sample",
+    "compare": "python scripts/compare-renders.py render/source render/sample",
+    "qa": "npm run export:source && npm run export:sample && npm run compare"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}
